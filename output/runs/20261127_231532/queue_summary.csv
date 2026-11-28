@@ -1,0 +1,5 @@
+queue,tickets,routed,needs_review,high_priority,with_deadline,total_deadline_hours,share_pct,needs_review_pct,avg_deadline_hours
+L1 Helpdesk,17,17,0,5,17,500,34.0,0.0,29.4
+L2 Field Team,14,14,0,5,14,524,28.0,0.0,37.4
+Triage,11,3,8,0,7,456,22.0,72.7,65.1
+Admin,8,8,0,2,8,296,16.0,0.0,37.0

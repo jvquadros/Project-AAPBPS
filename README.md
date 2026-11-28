@@ -6,8 +6,8 @@ A beginner-level Python program that sends each IT support ticket to the right t
 |---|---|
 | **Course** | AI-Assisted Python for Business Problem Solving (PSI163), PUCPR, 2026/2 |
 | **Professor** | Evandro Alberto Zatti |
-| **Delivery** | RA1 (first delivery): study topics ST1 and ST2 |
-| **Language** | Python 3, standard language features only (nothing to install) |
+| **Delivery** | RA1 (first delivery): study topics ST1 and ST2 · RA2 / LO 2 (second delivery): study topics ST4 and ST5 |
+| **Language** | Python 3. The RA1 program (`main.py`) uses only core Python; the LO 2 pipeline (`run_pipeline.py`) uses pandas, openpyxl and requests (`requirements.txt`) |
 
 ### Assessment map (Summative Assessment, LO 1)
 
@@ -23,6 +23,21 @@ Where to find the evidence for each item of the rubric "Evaluation Project - LO 
 | **2.2** | Implementation with `if`, `elif`, `else` | [`calculations.py`](calculations.py): `get_queue()`, `get_deadline_hours()` and `route_ticket()`, each with `if`, `elif` and `else` |
 | **2.3** | Test design, execution and reporting | [`docs/TEST_CASES.md`](docs/TEST_CASES.md) §3 (test tables with input, expected result, actual result and passed), §5 (summary check) and §9 (execution record) |
 | **2.4** | Documented AI interaction (ST2) | [`docs/AI_INTERACTION_LOG.md`](docs/AI_INTERACTION_LOG.md) Entries **009** (test design), **013** and **014** (debugging cycle and its corrections), **015** and **016** (refactoring cycle and its application); test execution in Entries 021 and 024 |
+
+### Assessment map (Summative Assessment, LO 2)
+
+Where to find the evidence for each item of the rubric "Evaluation Project - LO 2". How to run it: [§6](#6-lo-2-pipeline-setup-and-run).
+
+| Item | Criterion | Evidence |
+|---|---|---|
+| **4.1** | Files and batch processing | [`docs/PIPELINE_DESIGN.md`](docs/PIPELINE_DESIGN.md) §1 (task, user, inputs, outputs), §2 (input files, traceability), §3 (reuse of earlier logic and the ST3 adaptation); [`batch_io.py`](batch_io.py) (finds and reads every `tickets_*.csv` in one run, adds `source_file` and `source_line`), [`analysis.py`](analysis.py) (BR0–BR4 applied with pandas); inputs in [`data/input/`](data/input/); output `processed_tickets.csv` in each `output/runs/<run_id>/` |
+| **4.2** | Spreadsheet automation | [`excel_report.py`](excel_report.py) (`build_workbook()`, `format_sheet()`, `verify_workbook()`); `PIPELINE_DESIGN.md` §6; the workbook `nexotech_triage_<run_id>.xlsx` (sheets Tickets, Queue summary, Holiday SLA risk, Holidays (API), Checks) in each run folder |
+| **4.3** | Reports and robustness | [`text_report.py`](text_report.py); [`batch_validation.py`](batch_validation.py) (rules V1–V5); run folders in [`batch_io.py`](batch_io.py); `PIPELINE_DESIGN.md` §4 (rules and their test results) and §5 (one command, run safety, report, robustness results); `report.txt`, `run_log.txt`, `output/latest_run.txt`, `output/run_history.csv`, `output/failed/` |
+| **4.4** | Documented AI interaction (ST4) | [`docs/AI_INTERACTION_LOG.md`](docs/AI_INTERACTION_LOG.md) Entries **032** (plan), **033** (batch core) and **034** (workbook, report, run safety) |
+| **5.1** | API integration | [`holidays_api.py`](holidays_api.py) (`fetch_holidays()`: GET with `timeout=10` and HTTP/network/JSON errors; `check_json_structure()`, `holidays_to_frame()`, `check_holiday_frame()`); `PIPELINE_DESIGN.md` §7; saved response and metadata in [`data/external/`](data/external/) and in each run folder |
+| **5.2** | Data acquisition and integration | [`integration.py`](integration.py) (`add_deadline_date()`, `check_key_uniqueness()`, `join_holidays()` with `validate="many_to_one"`, `reconcile()`); `PIPELINE_DESIGN.md` §8; `integrated_tickets.csv` and the Checks sheet |
+| **5.3** | Simple workflow design | [`run_pipeline.py`](run_pipeline.py) (named stage functions, option `--source` = auto, live or cache), [`.vscode/tasks.json`](.vscode/tasks.json); `PIPELINE_DESIGN.md` §9; source mode in `run_log.txt`, `manifest.json`, `run_history.csv` and `report.txt` |
+| **5.4** | Documented AI interaction (ST5) | [`docs/AI_INTERACTION_LOG.md`](docs/AI_INTERACTION_LOG.md) Entry **035** (API, integration and workflow); planning in Entry 032 |
 
 ---
 
@@ -70,7 +85,8 @@ The full analysis (guiding questions, input → processing → output table, ste
 ## 3. Technologies and concepts
 
 - **Python 3**, written in Visual Studio Code as `.py` files.
-- **No external libraries**: the program uses only core Python, so there is nothing to install.
+- **RA1 program (`main.py`)**: only core Python, so there is nothing to install.
+- **LO 2 pipeline (`run_pipeline.py`)**: `pandas` (tables, grouping, join), `openpyxl` (Excel workbook) and `requests` (BrasilAPI), listed in `requirements.txt`.
 
 | Concept | Where it is used |
 |---|---|
@@ -96,8 +112,28 @@ Project-AAPBPS/
 ├── calculations.py       # Business rules: queue, deadline, status (BR1 to BR4), percentages and the next ticket ID
 ├── validations.py        # Input cleaning (BR0) and the yes/no check for keyboard input
 ├── sample_tickets.py     # The 15 synthetic tickets, as a list of dictionaries
+├── run_pipeline.py       # LO 2: the one command that runs every stage and publishes the run
+├── batch_io.py           # LO 2: finds, reads and saves files; run folders, latest run and history
+├── batch_validation.py   # LO 2: batch rules V1 to V5 (a failure rejects the whole batch)
+├── analysis.py           # LO 2: BR0 to BR4 applied with pandas, queue summary, indicators
+├── holidays_api.py       # LO 2: BrasilAPI request, checks, saved copy, holiday DataFrame
+├── integration.py        # LO 2: deadline-day join with the holidays and reconciliation
+├── excel_report.py       # LO 2: workbook generation, formatting and verification
+├── text_report.py        # LO 2: the user report
+├── requirements.txt      # LO 2 libraries
+├── .vscode/tasks.json    # LO 2: the pipeline as VS Code tasks
+├── data/
+│   ├── input/            # The monthly exports (originals, only read)
+│   ├── test_inputs/      # Broken inputs for the robustness tests
+│   └── external/         # Saved BrasilAPI response + metadata (created by a live run)
+├── output/
+│   ├── runs/<run_id>/    # Completed runs (CSVs, workbook, report, run log, manifest)
+│   ├── failed/<run_id>/  # Failed runs (never published)
+│   ├── latest_run.txt    # The latest successful run
+│   └── run_history.csv   # Every run with its status and source mode
 ├── docs/
 │   ├── PROBLEM_ANALYSIS.md     # Problem analysis and pseudocode
+│   ├── PIPELINE_DESIGN.md      # LO 2 design: task, rules, workbook, report, API, join, workflow
 │   ├── TEST_CASES.md           # Test tables for every rule and function
 │   └── AI_INTERACTION_LOG.md   # Record of every AI prompt and decision
 ├── .gitignore
@@ -107,7 +143,7 @@ Project-AAPBPS/
 
 ---
 
-## 5. How to run the project
+## 5. How to run the RA1 program (`main.py`)
 
 You need **Python 3.6 or newer**. No other installation is required.
 
@@ -184,7 +220,45 @@ Needs review: 5 ticket(s) [1011, 1012, 1013, 1014, 1015]
 
 ---
 
-## 6. Running the tests
+## 6. LO 2 pipeline: setup and run
+
+**Step 1: Install the libraries (once).** In a terminal inside the project folder:
+
+```
+pip install -r requirements.txt
+```
+
+(On Windows, `py -m pip install -r requirements.txt` if `pip` is not found.)
+
+**Step 2: Run the pipeline.** One command runs every stage:
+
+```
+python run_pipeline.py
+```
+
+| Option | Meaning |
+|---|---|
+| `--source auto` (default) | Ask BrasilAPI for the holidays; if that fails, use the copy saved by an earlier live run, and record the fallback |
+| `--source live` | Use only the API; the run fails if it cannot get valid data |
+| `--source cache` | Use only the saved copy in `data/external/` (works offline) |
+| `--input-dir PATH` | Read the exports from another folder, for example `data/test_inputs/duplicate_id` to see a rejected batch |
+
+The first run must reach the internet once (`--source live` or `auto`), because it creates the saved copy in `data/external/`.
+
+**In VS Code:** open the project folder, then **Terminal → Run Task…** and choose a `NexoTech:` task. The tasks call `python` from the PATH; run **NexoTech: install requirements** once first. **Ctrl+Shift+B** runs the default task, `NexoTech: run pipeline (auto…)`.
+
+**Step 3: Find the result.** The terminal ends with the run ID, its status (SUCCESS or FAILED), the source mode and the folder:
+
+- `output/latest_run.txt`: the latest **successful** run and where its files are.
+- `output/run_history.csv`: every run, successful or failed, with its source mode and error.
+- `output/runs/<run_id>/`: `processed_tickets.csv`, `queue_summary.csv`, `integrated_tickets.csv`, `holiday_risk_by_queue.csv`, the workbook `nexotech_triage_<run_id>.xlsx`, `report.txt`, `run_log.txt`, `manifest.json`, and a copy of the holiday response and its metadata.
+- `output/failed/<run_id>/`: failed runs. Their files are never published and earlier runs are not changed.
+
+Close the workbook in Excel before running again on Windows. The full design is in [`docs/PIPELINE_DESIGN.md`](docs/PIPELINE_DESIGN.md).
+
+---
+
+## 7. Running the tests
 
 [`docs/TEST_CASES.md`](docs/TEST_CASES.md) contains 30 routing tests, 33 tests for the individual functions, 5 keyboard-input tests, and a check of the end-of-run summary. To run a test, start Python in the project folder and call the function with the test's input:
 
@@ -199,33 +273,36 @@ All the tests have already been run once and their actual results are recorded i
 
 ---
 
-## 7. Documentation
+## 8. Documentation
 
 | Document | Contents |
 |---|---|
 | [`docs/PROBLEM_ANALYSIS.md`](docs/PROBLEM_ANALYSIS.md) | Business context, problem and purpose, guiding questions, IPO table, calculations, decomposition, business rules and pseudocode |
+| [`docs/PIPELINE_DESIGN.md`](docs/PIPELINE_DESIGN.md) | LO 2 design: recurring task, inputs, reuse and adaptations, validation rules, run safety and report, workbook, API, integration, workflow, with test results |
 | [`docs/TEST_CASES.md`](docs/TEST_CASES.md) | Test tables for every business rule and function, with expected and actual results, and the test execution record |
 | [`docs/AI_INTERACTION_LOG.md`](docs/AI_INTERACTION_LOG.md) | Every prompt sent to the AI, the relevant response, what the team accepted or rejected and why, including the debugging and refactoring cycles |
 
 ---
 
-## 8. Scope of this delivery
+## 9. Scope of each delivery
 
 This first delivery covers study topics **ST1** (computational thinking, Python basics, AI-assisted development) and **ST2** (data structures, control flow, functions and modularization). The tickets are a hard-coded list of dictionaries, as in the course examples. The program does not use files, databases or external services.
 
+The second delivery (RA2 / LO 2) covers **ST4** (files and batch processing, spreadsheet automation, reports and robustness) and **ST5** (API integration, data acquisition and integration, simple workflow design). It adds the `run_pipeline.py` pipeline: monthly CSV exports in, validated and routed with the same rules, joined with the BrasilAPI national holidays, and published as CSVs, a workbook and a report. The RA1 program `main.py` is unchanged.
+
 ---
 
-## 9. Team
+## 10. Team
 
 - João Vitor da Silva de Quadros
 - Marlon Zanelato Filho
 - Nicolas Martinski de Miranda
 - Wesley Lopes de Faria Geraldo
 
-## 10. License
+## 11. License
 
 MIT License. See [`LICENSE`](LICENSE).
 
 ---
 
-*During the preparation of this README, the author(s) used Claude (Anthropic, model claude-opus-5) to draft the project overview, the business rules summary, the concepts table and the step-by-step run instructions from the team's code and documents, to update them for the keyboard input, to write the assessment map, and to correct the concepts table and test counts after the mock grading. After using this tool, the author(s) reviewed and edited the content as needed and take full responsibility for the content.*
+*During the preparation of this README, the author(s) used Claude (Anthropic, model claude-opus-5) to draft the project overview, the business rules summary, the concepts table and the step-by-step run instructions from the team's code and documents, to update them for the keyboard input, to write the assessment map, and to correct the concepts table and test counts after the mock grading; and Claude (Anthropic, model claude-opus-5-5) to add the LO 2 assessment map, project structure and pipeline instructions (AI log Entry 035). After using this tool, the author(s) reviewed and edited the content as needed and take full responsibility for the content.*

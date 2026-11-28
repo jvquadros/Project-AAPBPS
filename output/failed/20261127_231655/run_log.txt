@@ -1,0 +1,4 @@
+2026-11-27 23:16:55 | INFO    | RUN 20261127_231655 started (holiday source requested auto)
+2026-11-27 23:16:55 | INFO    | STAGE 1 - acquire and validate local exports: data\test_inputs\duplicate_id
+2026-11-27 23:16:55 | ERROR   | RUN 20261127_231655 FAILED (rejected): Batch rejected by rule V4: duplicate ticket_id across the batch: 1103 in tickets_2026_10.csv line 4; 1103 in tickets_2026_11.csv line 2.
+2026-11-27 23:16:55 | ERROR   | Nothing was published; earlier successful runs are unchanged.

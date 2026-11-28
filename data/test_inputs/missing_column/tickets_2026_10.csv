@@ -1,0 +1,6 @@
+ticket_id,opened_at,description,category,priority,channel
+1101,2026-10-01 08:45,Cannot log in to the VPN,Access,High,Phone
+1102,2026-10-01 10:20,Spreadsheet app crashes on startup,Software,Medium,Email
+1103,2026-10-02 14:05,Office network is down on the 3rd floor,Infrastructure,High,Phone
+1104,2026-10-05 09:30,Laptop screen is flickering,Hardware,Low,Portal
+1105,2026-10-05 16:10,Invoice shows the wrong amount,Finance,Medium,Email

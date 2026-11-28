@@ -1,0 +1,26 @@
+ticket_id,opened_at,description,category,priority,channel
+1126,2026-11-01 09:30,Cannot open the payroll system,Access,Medium,Email
+1127,2026-11-03 10:10,Printer driver install fails,Software,Low,Portal
+1128,2026-11-03 15:45,Router restarts every hour,Infrastructure,Medium,Phone
+1129,2026-11-04 08:20,Mouse is double-clicking,Hardware,low,Portal
+1130,2026-11-05 11:35,Tax invoice needs correction,Finance,Medium,Email
+1131,2026-11-06 14:50,How do I book a training room?,General,Low,Portal
+1132,2026-11-09 09:00,Account locked after password change,ACCESS,High,Phone
+1133,2026-11-10 13:15,Video calls freeze,Software,Medium,Email
+1134,2026-11-11 10:40,Battery swells on company laptop,Hardware,High,Phone
+1135,2026-11-12 16:05,Scanner shows paper jam,Printer,Low,Portal
+1136,2026-11-13 09:25,Expense refund not received,Finance,Low,Email
+1137,2026-11-14 11:30,VPN slow from home,Access,Low,Portal
+1138,2026-11-15 09:00,Website checkout returns an error,Software,High,Phone
+1139,2026-11-16 10:50,Cabling for the new desk,Infrastructure,Low,Portal
+1140,2026-11-17 11:00,Request for a laptop replacement,Hardware,Low,Email
+1141,2026-11-18 08:35,Badge reader denies access,Access,Critical,Phone
+1142,2026-11-19 15:00,Accounting software update failed,Software,Medium,Email
+1143,2026-11-20 13:30,Network switch down in the warehouse,Infrastructure,High,Phone
+1144,2026-11-23 09:45,Quote for new headsets,Finance,Medium,Email
+1145,2026-11-23 14:10,Calendar invitations not syncing,software ,Medium,Portal
+1146,2026-11-24 10:00,Monitor has dead pixels,Hardware,Low,Portal
+1147,2026-11-25 16:40,Unknown charge on company card,Finance,High,Email
+1148,2026-11-26 08:55,Office map request,General,Low,Portal
+1149,2026-11-26 11:15,Coffee machine is broken,Kitchen,Low,Portal
+1150,2026-11-27 09:20,Shared mailbox missing,Access,Medium,Email

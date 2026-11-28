@@ -2,7 +2,7 @@
 **Course:** AI-Assisted Python for Business Problem Solving (PSI163) — PUCPR, 2026/2
 **Professor:** Evandro Alberto Zatti
 **Team:** João Vitor da Silva de Quadros, Marlon Zanelato Filho, Nicolas Martinski de Miranda, Wesley Lopes de Faria Geraldo
-**AI tool:** Claude (Anthropic), model `claude-opus-5`, via Claude Cowork
+**AI tool:** Claude (Anthropic), model `claude-opus-5`, via Claude Cowork (Entries 001–031); model `claude-opus-5-5`, via the Claude desktop app (Entry 032 onward)
 **Log started:** 2026-09-18
 
 > PUCPR Resolution 274/2024 — mandatory disclosure statement (to be included in every delivered artifact):
@@ -961,5 +961,566 @@ pending log reviews.
 **Accepted:** The three fixes: the corrected rounding range in `PROBLEM_ANALYSIS.md` §2.4 (v1.7), the §9 wording in `TEST_CASES.md` (v1.7), and the filled-in disclosure statement at the top of this log.
 **Rejected:** None.
 **Justification:** The old range ("99.9% or 100.1%") was mathematically wrong; §9 has to say which run produced which results; and the log needed its own completed PUCPR statement.
+
+---
+
+## Entry 027 — 2026-10-17 — Re-grading the pushed repository against the rubric (registered late)
+
+**Prompt type:** Role prompting (the AI acts as the professor) with a structured task (Context, Objective, Output) and an attached document; zero-shot evaluation. A second, independent AI reviewer (a sub-agent given only the rubric and the repository) was used to reduce the bias of grading the AI's own work.
+**Goal:** Grade the version on GitHub against the rubric on the due date and give step-by-step instructions to close each gap.
+
+**Note:** this prompt was sent on 2026-10-17, before the prompt in Entry 026. Its entry was written in the local folder, but the version submitted in commit `a694c46` uses the number 025 for a different entry, so it is registered here. The request was first sent in Portuguese by mistake. That version was withdrawn, and this English prompt replaces it, as the course requires prompts in English.
+
+**Prompt used:**
+```
+Context: I accidentally sent my last prompt in Portuguese, which breaks our project rule of keeping
+all logs and communication in English. We have now made the final changes and pushed them to our
+GitHub repository ([https://github.com/jvquadros/Project-AAPBPS](https://github.com/jvquadros/Project-AAPBPS)).
+Objective:
+
+Please disregard my previous Portuguese prompt, delete/overwrite the AI log entry you generated for
+it, and register this request as the correct English version.
+
+Act as the professor and evaluate our latest repository state strictly against the Summative
+Assessment Rubric (LO 1.1 to 2.4).
+
+Point out anything that might still be missing or preventing us from getting a perfect 5.0 grade.
+
+Provide a clear, step-by-step guide on how to resolve any remaining gaps.
+Output: Provide the mock grading report and the corrected English text for the AI log entry.
+```
+**Attachment:** `Summative Assessment - LO 1.pdf` (the brief and rubric summarized in Entry 019).
+
+**Relevant AI response (summary):**
+- **Repository check (commit `ab2bea5`):** the code had not changed since `b6bff8d`. All 30 routing, 33 function and 5 keyboard tests and the 7 summary checks were run again, and all matched the recorded results.
+- **Still missing:**
+  - The team reflection.
+  - The team verification table in `TEST_CASES.md` §9.
+  - The reviews of Entries 023 and 024.
+  - The `ab2bea5` commit message mentions a reflection and a re-run that were not in the files yet.
+- **Error found in the AI's own text:** PROBLEM_ANALYSIS §2.4 said the four rounded shares "can add up to 99.9% or 100.1%". The correct range is 99.8% to 100.2%.
+- **Predicted grade:** about 4.4 / 5.0 (1.4, 2.3 and 2.4 Sufficient). The independent reviewer reached the same total.
+- **Steps given:**
+  1. A team member re-runs a sample of tests.
+  2. The team writes its own reflection.
+  3. The team fills in the open reviews.
+  4. The rounding range is corrected.
+  5. Optional polish: §9 wording and the log's own disclosure statement.
+  6. Push and submit by the end of 17/10.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** The re-grading found real gaps (team reflection, §9 verification table, open reviews of Entries 023 and 024, wrong rounding range). The team closed the first three before the RA1 deadline (Entry 030). The rounding fix was made locally in Entry 026 and kept in a git stash, see Entry 036.
+
+---
+
+## Entry 028 — 2026-10-17 — Final sanity check before the deadline (first request)
+
+**Prompt type:** Zero-shot verification request under time pressure (git clone of the public repository; connected project folder)
+**Goal:** Confirm, minutes before the deadline, whether the pushed repository was ready to submit.
+
+**Prompt used:**
+```
+Context: The team reflection, manual test verification table, and final log reviews have been
+completed and pushed to our GitHub repository
+(`[https://github.com/jvquadros/Project-AAPBPS](https://github.com/jvquadros/Project-AAPBPS)`). We
+have less than 15 minutes until the midnight deadline. Objective: Perform a rapid, final sanity
+check of the repository. Task: ONLY flag critical, grade-breaking missing items regarding LO 1.1 to
+2.4. Do not suggest minor stylistic or optional changes. If the current state meets the criteria
+for a 5.0, please give a clear "GREEN LIGHT" so I can submit the URL immediately. Output: A fast
+confirmation or a critical alert.
+```
+
+**Relevant AI response (summary):**
+- **Critical alert, no green light.** GitHub still ended at commit `ab2bea5` (2026-10-12) on its only branch. The team reflection, the §9 test table and the reviews of Entries 023 and 024 were not there.
+- The team's work was not in the connected local folder either.
+- **Advice:**
+  1. Submit the URL immediately, so the deadline is not missed.
+  2. Commit and push from the computer that had the team's work, then check that the new commit appears on GitHub.
+  3. Also push the local folder's own changes.
+- The existing repository already met every required element, at about 4.4 / 5.0.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** The critical alert was correct: GitHub was still at `ab2bea5`. Following the advice, the team submitted the URL on time and pushed the missing work in commits `09e43fe`, `613fbb0` and `a694c46` (checked in Entry 030).
+
+---
+
+## Entry 029 — 2026-10-17 — Completing Entry 026 and conditional final check (second request)
+
+**Prompt type:** Zero-shot task execution and verification under time pressure, with two attached files (`TEST_CASES.md`, `AI_INTERACTION_LOG.md`)
+**Goal:** Supply the missing end of Entry 026, which was cut off in a teammate's copy of the log, and confirm whether the repository was ready to submit.
+
+**Prompt used:**
+```
+Context: The team reflection, manual test verification table, and final log reviews have been
+completed by my teammate Wesley and integrated into the documents. The AI_INTERACTION_LOG.md file
+currently cuts off mid-sentence at the start of Entry 026. We have less than 15 minutes until the
+midnight deadline.
+Objective: Complete Entry 026 to finish the document and perform a rapid, final sanity check of the
+repository.
+Task:
+
+Generate the completion of Entry 026 for docs/AI_INTERACTION_LOG.md confirming the final repository
+state.
+
+ONLY flag critical, grade-breaking missing items regarding LO 1.1 to 2.4. Do not suggest minor
+stylistic or optional changes. If the current state meets the criteria for a 5.0, please give a
+clear "GREEN LIGHT" so I can push and submit the URL immediately.
+Output: The remainder of Entry 026 and a fast confirmation or a critical alert.
+```
+
+**Relevant AI response (summary):**
+- **The AI could not read the two attached files,** and the teammate's changes were still on neither GitHub nor the local folder, so it did not give an unconditional green light.
+- **Entry 026:** the AI supplied its full text, from the heading to the end. The Accepted / Rejected / Justification lines were proposed by the AI from the team's request in Entry 026, and the team could change them.
+- **Quick checks:** three `findstr` commands to confirm that no review was left open, that the reflection existed and that the §9 table was filled in. Green light if they passed. If not, push anyway, because nothing left would fail a criterion.
+- **Advice:** submit the URL first, then push.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** The completed Entry 026 text was used in the final RA1 push, and the pushed log was checked again with a fresh clone in Entry 030.
+
+---
+
+## Entry 030 — 2026-10-18 — Closing the RA1 phase after submission
+
+**Prompt type:** Zero-shot documentation and verification request (git clone of the public repository; Trello connector, read-only)
+**Goal:** Record the final push and submission, and check whether the remaining RA1 Trello cards can be closed.
+
+**Prompt used:**
+```
+Context: The automated commands and the final `git push` were executed successfully just minutes
+before the midnight deadline (commit `a694c46`). All pending reviews were automatically approved,
+and the GitHub URL is officially submitted on the PUCPR portal. Objective: Officially close the RA1
+development phase. Task:
+
+1. Generate the final AI log entries (027 and 028) documenting this successful midnight push, the
+   resolution of the pending reviews, and the final submission.
+2. Confirm that all RA1 Trello cards can now be officially moved to 'Done'. Output: The text for the
+   final log entries (ready to be saved locally) and a brief project wrap-up.
+```
+
+**Relevant AI response (summary):**
+- **Submitted version (fresh clone):**
+  - Three commits (`09e43fe`, `613fbb0`, `a694c46`) were pushed between 23:41 and 23:55 on 2026-10-17 (Brasília time), before the deadline. The team reports that the URL was submitted on the portal.
+  - The code is unchanged since `b6bff8d`. All 75 recorded test results still match the code.
+  - The §9 team verification table holds six tests re-run by Wesley Lopes (TC16, TC22, FT25, FT30, MT02, MT04), all with the same results.
+  - A team reflection section is at the top of the log.
+  - Entries 023 to 026 have Accepted / Rejected / Justification, and no open review placeholder is left.
+- **Differences between the submitted files and the log, found in the check:**
+  - The fixes described in Entry 026 (rounding range, §9 wording, filled disclosure statement) were made in the local folder but are not in the submitted files. `PROBLEM_ANALYSIS.md` is still v1.6 with the "99.9% or 100.1%" range.
+  - The submitted Entry 025 says `TEST_CASES.md` is v1.7 and that the reflection covers eight entries. The submitted file is v1.6, and the reflection is one paragraph.
+  - The English re-grading prompt was not in the submitted log; it is registered here as Entry 027.
+- **Why four entries instead of two:** three prompts had not been logged (Entries 027 to 029) and this prompt is the fourth. The log keeps one entry per prompt.
+- **Trello (board read first):** two remaining RA1 cards can be closed, and two cannot, because there is no record that their work happened.
+  - Can close: "Assemble the RA1 case study (code + docs)" (submitted) and "Document AI usage during development" (RA1 part complete; the log continues in RA2).
+  - Cannot close: "Peer review (code, analyses, tests)" and "Assign roles and set the weekly check-in".
+- **Recommendation:** keep these entries, and the local fixes, out of `main` until RA1 is graded, because any commit now is dated after the deadline. Add them in the first RA2 push, or ask the professor first.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** A fresh clone confirmed the submitted state and the 75 recorded test results. As recommended, nothing was pushed to `main` after the deadline: Entries 027–031 were added on the `lo2-pipeline` branch (Entry 033).
+
+---
+
+## Entry 031 — 2026-10-18 — Closing the RA1 cards on Trello
+
+**Prompt type:** Zero-shot task execution on a team decision (tool use: Trello connector)
+**Goal:** Update the Trello board after the RA1 submission.
+
+**Team decisions supplied in the prompt (not made by the AI):**
+- Freeze `main` until RA1 is graded.
+- Move "Assemble the RA1 case study" and "Document AI usage during development" to Done.
+- Move "Peer review" and "Assign roles" to the RA2 backlog.
+
+**Prompt used:**
+```
+Context: RA1 is officially submitted and we will strictly follow your advice to freeze the `main`
+branch and make no further pushes until grading is complete. Objective: Finalize the Trello board
+for RA1. Decision:
+
+1. Yes, please move the two eligible cards ("Assemble the RA1 case study" and "Document AI usage
+   during development") to 'Done'.
+2. Move "Peer review" and "Assign roles" to the RA2 backlog, as we will tackle them in the next
+   phase. Output: Confirm when the board is updated. Thank you for the massive help keeping this
+   project on track and ensuring we hit the deadline!
+```
+
+**Relevant AI response (summary):**
+- **Board read first.** No card had changed since 2026-10-12.
+- **"Assemble the RA1 case study (code + docs)":** the "Submitted by 17/10/2026" and "AI log complete" checklist items were ticked. A comment records commit `a694c46` and the submitted URL. The card was moved to Done and marked complete. The "Peer review comments fixed" item was left unticked.
+- **"Document AI usage during development":** the "Fill in the team reviews" item was ticked. A comment lists what carries over to RA2: Entries 027–031, the open "Log how the Project Plan was produced" item, and the decision on the declaration wording. The card was moved to Done and marked complete.
+- **"Peer review (code, analyses, tests)" and "Assign roles and set the weekly check-in":** each got a comment explaining the move, and both were moved to the top of the RA2 backlog. Their old RA1 due dates were kept, to be reset at RA2 sprint planning.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** The board was read before and after the update and matched the three team decisions given in the prompt.
+
+---
+
+## Entry 032 — 2026-11-27 — LO 2 brief analysis and implementation blueprint (ST4 + ST5)
+
+**AI tool and version:** Claude (Anthropic), model `claude-opus-5-5`, via the Claude desktop app (Project "AI-Python")
+**Prompt type:** Structured task prompt (Context, Objective, Task, Output) with an attached document; planning only, no code requested.
+**Goal:** Map every LO 2 rubric criterion (4.1–4.4, 5.1–5.4) onto the NexoTech project and get an approvable architecture before implementation.
+
+**Prompt used:**
+```
+Context: I am starting a new session to complete the Summative Assessment - LO 2 (due tomorrow,
+28/11/2026) for our course "AI-Assisted Python for Business Problem Solving" (PSI163). We are
+continuing our existing project: the ticket routing system for "NexoTech Solutions"
+(`https://github.com/jvquadros/Project-AAPBPS`), where LO 1 (ST1/ST2) was already delivered.
+Objective: Analyze the attached `Summative Assessment - LO 2.pdf` brief/rubric (covering Study
+Themes 4 and 5: criteria 4.1–4.4 and 5.1–5.4) and inspect our current local project folder
+(`support-triage`) to design a fast, complete execution plan to achieve a 5.0/5.0 grade.
+Task:
+1. Inspect our existing codebase (`main.py`, `calculations.py`, `validations.py`, `docs/`) and check
+   the current git status (note: we have unpushed local log entries 027–031 from the end of LO 1
+   that need to be integrated cleanly).
+2. Map every requirement from the LO 2 rubric (4.1 Batch CSV processing, 4.2 Excel automation, 4.3
+   Text report & fail-fast robustness, 5.1 External API GET integration, 5.2 DataFrame join &
+   reconciliation, 5.3 End-to-end VS Code CLI workflow, and 4.4/5.4 AI interaction logs) onto our
+   NexoTech Solutions domain.
+3. Propose the exact folder/file architecture, the 2+ synthetic CSV input files we will create, and
+   a reliable, free, no-auth public API (e.g., BrasilAPI for national holidays affecting SLA
+   deadlines, or similar) that fits naturally into our ticket triage business question.
+4. Do NOT write the code yet—present the architectural plan and confirm if any files or git states
+   need syncing first so I can approve before implementation.
+Output: A clear, structured implementation blueprint aligned with every "Excellent" criterion in
+the LO 2 rubric, plus log Entry 032 recording this prompt.
+```
+**Attachment:** `Summative Assessment - LO 2.pdf` (brief and rubric, 8 criteria, 5.0 points).
+
+**Relevant AI response (summary):**
+- **Inspection:** the connected local folder could not be read in that session, so the AI inspected a fresh clone of GitHub `main` (`4d8323e`, 2026-10-24) and the project copy of Entries 027–031.
+- **Gaps found:**
+  - The brief asks to reuse "ST3" cleaning, aggregation and indicators, but the repository has no ST3 (pandas) code; it was deferred in Entries 007 and 011.
+  - `.gitignore` ignores `*.log`, so run logs would not be pushed.
+  - The README says "nothing to install"; LO 2 needs pandas, openpyxl and requests.
+  - Entries 027–031 and the Entry 026 fixes were not on GitHub, while GitHub had Marlon's PR #1 (`4d8323e`).
+- **Proposed design:** monthly ticket exports processed in one run; two input CSVs with identical columns plus failure fixtures; one command (`python run_pipeline.py`) with staged runs (`_staging` → `runs/` on success, `failed/` on error); five fail-fast batch rules (V1–V5); a formatted, verified workbook; BrasilAPI national holidays with timeout, HTTP error handling, saved response and source mode; a left join on the SLA deadline date with count and total reconciliation.
+- **Suggestions considered:** Nager.Date as an alternative holiday API; joining on the opening date instead of the deadline date.
+
+**Accepted:** The blueprint, the BrasilAPI choice and the deadline-date join key (team decision, recorded in Entry 033). The git sync was done by the team before Entry 033.
+**Rejected:** Nager.Date (BrasilAPI is Brazilian, free and needs no key, which fits a Brazilian company); joining on the opening date (the business risk is a deadline that expires on a holiday, not a ticket opened on one).
+**Justification:** Planning before coding follows the incremental-construction rule of the project instructions. Every criterion of the rubric has a named file and a check before any code exists.
+**Check used / observed result:** Planning entry: no code was adopted here. The adopted decisions are checked in Entry 033 onward.
+**Remaining limitation:** the local git state could not be inspected in that session; the team synced it on their machine.
+
+---
+
+## Entry 033 — 2026-11-27 — Approval of the LO 2 plan, Trello cards and the ST4 core
+
+**AI tool and version:** Claude (Anthropic), model `claude-opus-5-5`, via the Claude desktop app (Project "AI-Python"; connected local folder; Trello connector)
+**Prompt type:** Structured task prompt with team decisions (Decisions & Approvals, Objective, Output); incremental implementation of the first stage only.
+**Goal:** Record the team's approval of the plan, create the LO 2 Trello cards, and build the ST4 core so the team can verify it before the next stage.
+
+**Team decisions supplied in the prompt (not made by the AI):**
+- No ST3 pandas code exists outside the repo: create `analysis.py` that wraps BR0–BR4 in pandas and document it as an adaptation.
+- Use BrasilAPI (`/api/feriados/v1/{year}`) and join on the SLA deadline date.
+- Create the LO 2 cards on Trello and record this approval as Entry 033.
+
+**Prompt used:**
+```
+I have synced my local repository with `main` (including Marlon's PR) and switched to a new branch
+`lo2-pipeline`. I have also reconnected the local `support-triage` folder to this session so you can
+write the files directly.Decisions & Approvals:
+
+1. ST3 Adaptation: We did not create separate ST3 pandas code outside the repo. Please proceed with
+   creating `analysis.py` to wrap our existing BR0–BR4 logic in `pandas` and document this honestly
+   as an adaptation in `docs/PIPELINE_DESIGN.md` (Criterion 4.1).
+2. External API & Join Key: Approved! Use BrasilAPI
+   (`[https://brasilapi.com.br/api/feriados/v1/](https://brasilapi.com.br/api/feriados/v1/){year}`)
+   and join on the SLA deadline date (`opened_at + deadline_hours`, date part) to answer which
+   queues have deadlines falling on national holidays (Criteria 5.1 & 5.2).
+3. Trello & Tracking: Please create the LO 2 cards on Trello to track our progress, and record this
+   approval as Entry 033 in our log.Objective: Begin building the LO 2 pipeline step-by-step
+   directly in my local folder, starting with the ST4 core (`requirements.txt`, synthetic input
+   CSVs, `batch_io.py`, `batch_validation.py`, `analysis.py`) and moving sequentially through the
+   Excel workbook (`excel_report.py`), text reporting/robustness (`text_report.py`), API/Integration
+   (`holidays_api.py`, `integration.py`), and main runner (`run_pipeline.py`).Output: Confirm folder
+   connection, update Trello, and build the ST4 core modules and synthetic CSV datasets first so we
+   can verify them.
+```
+
+**Relevant AI response (summary):**
+- **Folder and git:** the folder was connected on branch `lo2-pipeline` at `4d8323e`. The AI found that the local log ended at Entry 026: the git history shows a `reset: moving to HEAD` and a stash on 2026-10-18, so Entries 027–031 had been stashed, not committed. They were added to this log from the project copy, followed by Entries 032 and 033.
+- **Trello (board read first):** seven cards were created, all due 28/11: "LO2 · ST4 core: batch CSV processing (4.1)" in In Progress RA2, and the cards for 4.2, 4.3, 5.1, 5.2, 5.3 and 4.4/5.4 in To Do — Current Sprint.
+- **Files created:**
+  - `requirements.txt` (pandas, openpyxl, requests).
+  - `data/input/tickets_2026_10.csv` and `tickets_2026_11.csv`: 25 synthetic tickets each (IDs 1101–1150), same six columns, with messy categories and priorities on purpose, and 11 tickets whose deadline falls on 12/10, 02/11, 15/11 or 20/11.
+  - `data/test_inputs/`: five failure fixtures (missing column, duplicate ID, invalid date, empty file, single file).
+  - `batch_validation.py`: rules V1–V5, each raising a `ValueError` that names the rule, file and line.
+  - `batch_io.py`: `find_input_files()`, `read_ticket_file()` (adds `source_file` and `source_line`), `load_validated_batch()`, `save_csv()`.
+  - `analysis.py`: `clean_tickets()` (BR0), `route_tickets()` (BR1–BR4 through `route_ticket()`), `summarize_by_queue()`, `calculate_indicators()`.
+  - `docs/PIPELINE_DESIGN.md` sections 1–4 (task, inputs, reuse and adaptations, validation rules).
+- **Suggestions considered:**
+  - A custom exception class for rejected batches: not used, because the project instructions forbid classes at this level; a `ValueError` with the rule ID in the message is used instead.
+  - Reading the CSVs with automatic type detection: not used. Every column is read as text so the original values reach BR0 unchanged; types are converted after rules V4 and V5 have passed.
+  - Rejecting tickets with an unknown category or priority: not used. BR3 and BR4 already route them to Triage as "Needs review".
+
+**Checks run on the adopted changes and observed results:**
+
+| Check | Expected | Observed |
+|---|---|---|
+| Run on `data/input/` | V1–V5 pass, 50 rows (25 + 25) | passed; 50 rows, 25 per file |
+| Every ticket counted once in the summary | summary tickets = processed rows | 50 = 50 |
+| Deadline hours preserved | summary total = processed total | 1776 = 1776 |
+| Needs-review tickets | 1113 and 1135 (Printer), 1123 (Facilities), 1149 (Kitchen) have a deadline but an unknown category; 1114 (Urgent), 1115 (empty), 1116 (both empty), 1141 (Critical) have no deadline | 8 tickets, exactly these IDs |
+| Processed CSV round trip | re-read CSV keeps 50 rows and 1776 hours, 25 per source file | 50, 1776, 25 + 25 |
+| Originals preserved | MD5 of both input files unchanged after a run | unchanged |
+| Five failure fixtures + a missing folder | each rejected by the right rule | V2, V4, V5, V3, V1, V1, each with file and line in the message |
+| pandas versions | runs on pandas 2.2 and 3.0 | same results on 2.2.3 and 3.0.5 |
+
+- **Bug found and fixed during the check:** the first version of `summarize_by_queue()` divided Triage's deadline hours by its 3 routed tickets (152.0 h), but BR3 tickets in Triage also have deadlines. It now divides by the tickets that have a deadline: 456 h / 7 = 65.1 h.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** Re-checked on the team's Windows computer: runs `20261127_231532` (live) and `20261127_231620` (cache) read 25 + 25 tickets with V1–V5 passed and 8 tickets needing review; run `20261127_231655` (`data/test_inputs/duplicate_id`) was rejected by V4 with the message naming ticket 1103 in both files.
+**Remaining limitation:** the batch has no run folders, workbook or report yet (next stages). The checks above were run by the AI in its own copy of the project; the team should re-run a sample on their machine.
+
+---
+
+## Entry 034 — 2026-11-27 — Workbook, text report and run safety (ST4: 4.2 and 4.3)
+
+**AI tool and version:** Claude (Anthropic), model `claude-opus-5-5`, via the Claude desktop app (Project "AI-Python"; connected local folder; Trello connector)
+**Prompt type:** Structured task prompt (Objective, Task, Output) with explicit acceptance criteria; incremental implementation of the next stage.
+**Goal:** Build the spreadsheet automation (4.2) and the report and fail-fast run safety (4.3), document them, and update Trello.
+
+**Prompt used:**
+```
+The ST4 core modules (`batch_io.py`, `batch_validation.py`, `analysis.py`) and synthetic datasets
+are verified and look great. Note: I will handle the `git stash` cleanup and the pending team review
+fields in Entries 027–033 later during our final documentation pass.Objective: Build the remaining
+ST4 components (Rubric items 4.2 and 4.3) directly in my local `support-triage` folder.Task:
+
+1. Spreadsheet Automation (`excel_report.py` — Criterion 4.2):
+   * Automatically generate an `.xlsx` workbook from the validated batch data.
+   * Include the detailed records sheet and the queue summary sheet (grouped by queue and sorted by
+     ticket count), plus a checks/reconciliation sheet.
+   * Apply bold headers, auto-fitted column widths, proper numeric/percentage formats (keeping
+     numbers as numeric types, not strings), frozen top rows, and auto-filters.
+   * Implement `verify_workbook()` to re-read the generated Excel file and reconcile its row counts
+     and total deadline hours against the processed CSV data.
+2. Text Report & Fail-Fast Robustness (`text_report.py` & staging mechanics — Criterion 4.3):
+   * Generate a short user report identifying the run ID, selected source files, scope, and at
+     least 3 business indicators, explicitly separating calculated Evidence from Interpretation
+     (one useful finding and one limitation).
+   * Ensure staging isolation (`output/_staging/<run_id>/` moving to `runs/<run_id>/` on success
+     or `failed/<run_id>/` on rejection) so partial outputs never appear complete and earlier
+     successful runs are preserved, updating `latest_run.txt` and `run_history.csv`.
+3. Update `docs/PIPELINE_DESIGN.md` with the 4.2 and 4.3 design details, update the Trello cards for
+   4.2 and 4.3, and log this prompt as Entry 034 in `docs/AI_INTERACTION_LOG.md`.Output: Confirm
+   when `excel_report.py`, `text_report.py`, and the documentation updates are written and tested
+   in my local folder.
+```
+
+**Relevant AI response (summary):**
+- **`excel_report.py`:** `build_workbook()` writes the sheets Tickets, Queue summary and Checks with pandas + openpyxl; `format_sheet()` applies readable headers (bold, white on dark blue), fitted widths (max 60), number formats, `freeze_panes = "A2"` and `auto_filter`; `verify_workbook()` re-reads the saved file and runs 9 reconciliation checks against `processed_tickets.csv` and `queue_summary.csv`; `add_checks_to_workbook()` appends the results to the Checks sheet.
+- **`text_report.py`:** `write_report()` writes four sections: Run, Scope, Evidence (numbers only, plus a per-queue table) and Interpretation (finding and limitation, built by `build_finding()` and `build_limitation()`).
+- **Run safety (`batch_io.py`):** `make_run_id()`, `create_staging_folder()`, `move_run_folder()`, `write_latest_run()` (only on success) and `append_run_history()` (every run).
+- **`run_pipeline.py` (ST4 version):** the one command, with named stages `stage_acquire_and_validate()`, `stage_process()` and `stage_store()`, a run log (`run_log.txt`), a `manifest.json` with SHA-256 checksums of the inputs, publishing to `runs/` on success and `failed/` on any error, and exit code 0 or 1. The ST5 stages will be added to this file. It was written now because the staging rule cannot be tested without a runner.
+- **`analysis.py`:** `calculate_indicators()` now also splits the needs-review tickets into unknown priority (BR4) and unknown category (BR3), used by the report's finding.
+- **Other files:** `.gitignore` now ignores `output/_staging/`; `docs/PIPELINE_DESIGN.md` sections 5 and 6 written.
+- **Suggestions considered:**
+  - Storing percentages as fractions (0.34) with Excel's `0.0%` format: not used. The workbook keeps the same 0–100 values as `queue_summary.csv`, with the format `0.0"%"`, so every workbook value can be compared directly with the CSV and stays numeric.
+  - Writing the verification results to a separate sheet: not used; they are appended to the Checks sheet, so all checks are in one place.
+  - Leaving partial files in `_staging/` after a failure: not used; the folder is moved to `failed/`, so `_staging/` only holds a run that is still running.
+  - Using `.log` for the run log: not used, because `.gitignore` ignores `*.log` and the evidence runs must reach GitHub.
+
+**Checks run on the adopted changes and observed results:**
+
+| Check | Expected | Observed |
+|---|---|---|
+| `python run_pipeline.py` | SUCCESS, 6 files in `output/runs/<run_id>/`, exit 0 | SUCCESS; processed_tickets.csv, queue_summary.csv, the workbook, report.txt, run_log.txt, manifest.json; exit 0 |
+| Workbook verification (9 checks) | all PASS | all PASS: 50 = 50 rows, same IDs, hours numeric, 1776 = 1776 hours on both sheets, queue counts equal, sorted [17, 14, 11, 8] |
+| Workbook presentation (re-opened with openpyxl) | bold headers, frozen row, filters, formats on all 3 sheets | `A1` bold, `freeze_panes = A2` and filter on the full range on Tickets, Queue summary and Checks; IDs `0`, dates `yyyy-mm-dd hh:mm`, hours `#,##0`, percentages `0.0"%"` with numeric values (34 for 34%) |
+| Report agrees with CSV and workbook | same totals | 50 tickets, 8 need review (4 BR4 + 4 BR3), L1 Helpdesk 17 (34.0%), average deadline 38.6 h over 46 tickets: same values as the CSVs and the Queue summary sheet |
+| `--input-dir data/test_inputs/duplicate_id` | FAILED, nothing published | FAILED by V4; only run_log.txt in `output/failed/<run_id>/`; latest_run.txt unchanged; exit 1 |
+| Two runs in the same second | different folders | the second run got `<run_id>_2` |
+| Simulated error after the CSVs and workbook were written | partial files not published | FAILED; the partial files stayed in `output/failed/<run_id>/`; latest_run.txt unchanged (diff against a copy) |
+| Second successful run | first run kept | both folders in `output/runs/`; latest_run.txt points to the newer one; run_history.csv has every run |
+| pandas 2.2.3 and 3.0.5 | same result | SUCCESS on both |
+
+- **Problem found and fixed during the check:** the Checks sheet's column widths were calculated before the verification rows were appended, so the "Check" column was 7 characters wide. `add_checks_to_workbook()` now formats the sheet again after appending.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** Re-checked on the team's Windows computer: run `20261127_231532` published 10 files and its workbook's Checks sheet shows 36 checks, all PASS (50 = 50 rows, 1776 = 1776 deadline hours). The failed run `20261127_231655` stayed in `output/failed/` with only its run log, and `latest_run.txt` kept pointing to the last successful run (`20261127_231620`).
+**Remaining limitation:** the finding's wording is a template filled with the run's numbers; the team should confirm it still reads correctly if the data changes. The checks were run by the AI on Linux; the folder move (`rename`) should be confirmed once on the team's Windows machine.
+
+---
+
+## Entry 035 — 2026-11-27 — Holiday API, integration and end-to-end workflow (ST5: 5.1, 5.2 and 5.3)
+
+**AI tool and version:** Claude (Anthropic), model `claude-opus-5-5`, via the Claude desktop app (Project "AI-Python"; connected local folder; Trello connector; web search to check the BrasilAPI response format and license)
+**Prompt type:** Structured task prompt (Objective, Task, Output) with explicit acceptance criteria; incremental implementation of the ST5 stage.
+**Goal:** Build the API acquisition (5.1), the integration and reconciliation (5.2) and the end-to-end workflow (5.3); update the design document, README and Trello.
+
+**Prompt used:**
+```
+The ST4 pipeline (`excel_report.py`, `text_report.py`, and staging isolation) is built and
+tested.Objective: Build the complete ST5 pipeline (Rubric items 5.1, 5.2, and 5.3) directly in my
+local `support-triage` folder.Task:
+
+1. API Integration (`holidays_api.py` — Criterion 5.1):
+   * Implement a controlled `GET` request to
+     `[https://brasilapi.com.br/api/feriados/v1/](https://brasilapi.com.br/api/feriados/v1/){year}`
+     with explicit parameters, `timeout=10`, and full HTTP/network/JSON error handling.
+   * Save the raw JSON response alongside a metadata file
+     (`data/external/holidays_BR_2026_meta.json`) recording provider, endpoint, parameters,
+     acquisition date, units, and use conditions.
+   * Parse the JSON response into a clean `pandas` DataFrame with meaningful column names,
+     validating structure, date types, and coverage, and handle unsuitable/missing API data
+     gracefully (supporting `--source auto|live|cache` modes).
+2. Data Acquisition & Integration (`integration.py` — Criterion 5.2):
+   * Compute the SLA deadline date (`opened_at + deadline_hours`, date part) for each ticket and
+     normalize it as the join key against the holiday date.
+   * Explicitly check holiday key uniqueness, execute a `many_to_one` left join
+     (`validate="many_to_one"`), and reconcile record counts (50 tickets) and total deadline hours
+     (1,776 hours) before and after integration, keeping source traceability intact.
+3. End-to-End Workflow (`run_pipeline.py` & `.vscode/tasks.json` — Criterion 5.3):
+   * Connect all ST4 and ST5 stages into named functions inside `run_pipeline.py` so one command
+     outputs `integrated_tickets.csv`, adds the `Holiday SLA risk` and `Holidays (API)` sheets to
+     the Excel workbook, and adds the external holiday risk findings to `report.txt`.
+   * Record the source mode (`live`, `cache`, or fallback) in `run_log.txt`, `manifest.json`,
+     `run_history.csv`, and `report.txt`.
+   * Create `.vscode/tasks.json` so the workflow runs directly as a documented VS Code task.
+4. Update `docs/PIPELINE_DESIGN.md` with the ST5 design, update `README.md` with the new
+   setup/run instructions and LO 2 assessment map, update the Trello cards (5.1, 5.2, 5.3), and log
+   this prompt as Entry 035 in `docs/AI_INTERACTION_LOG.md`.Output: Confirm when all ST5 files,
+   VS Code task config, and documentation updates are written and tested in my local folder.
+```
+
+**Relevant AI response (summary):**
+- **Network limitation found first:** the AI's test environment could not reach brasilapi.com.br (its proxy answered HTTP 403). The AI therefore did not create a "saved API response" itself. A response written by hand would not be real acquired data. `data/external/` is created only by the team's first live run.
+- **Response format checked** with a web search before coding: each item has `date`, `name` and `type` (for example "national"), sometimes `full_name`; the project is under the MIT license.
+- **`holidays_api.py`:**
+  - `fetch_holidays()`: GET with `timeout=10`, `raise_for_status()`, and separate messages for timeout, HTTP status, network error and non-JSON responses.
+  - `check_json_structure()`, `holidays_to_frame()` (`holiday_date`, `holiday_name`, `holiday_type`, `holiday_year`) and `check_holiday_frame()` (date type, coverage of the requested year, names, unique dates).
+  - `save_to_cache()`: raw JSON and metadata, written only after the checks pass, through a `.tmp` file.
+  - `load_from_cache()`, and `acquire_holidays()` for the three source modes.
+- **`integration.py`:** `add_deadline_date()`, `prepare_holiday_key()`, `check_key_uniqueness()`, `join_holidays()` (left join, `validate="many_to_one"`, indicator turned into `holiday_match`), `reconcile()` (10 checks), `summarize_holiday_risk()` and `holidays_in_period()`.
+- **`run_pipeline.py`:**
+  - Five named stages and `run_all_stages()`, plus the new option `--source` (auto, live or cache).
+  - Outputs: `integrated_tickets.csv`, `holiday_risk_by_queue.csv`, and a copy of the holiday response and its metadata in each run folder.
+  - The source mode is recorded in the run log, manifest, history, report and `latest_run.txt`.
+- **`excel_report.py`:**
+  - The Tickets sheet now holds the integrated tickets; new sheets "Holiday SLA risk" and "Holidays (API)".
+  - Five more verification checks (14 in total). A normal run's Checks sheet holds 36 checks.
+- **`text_report.py`:** a new section 4 with the external evidence, and a second finding and limitation in the interpretation.
+- **`.vscode/tasks.json`:** five tasks (install, auto as the default build task, live, cache, robustness demo), using the interpreter selected in VS Code.
+- **Docs:** `PIPELINE_DESIGN.md` sections 7–9, with updates to 1, 5 and 6; `README.md` LO 2 assessment map, project structure and §6 "LO 2 pipeline: setup and run". The sections after it were renumbered.
+- **Suggestions considered:**
+  - Merging repeated holiday dates into one row instead of stopping: not used. A repeated date would duplicate tickets in the join, so the run stops (or falls back to the saved copy in auto mode) and the reason is logged.
+  - Trusting a saved copy without checking it: not used. Saved data goes through the same checks as live data.
+  - Joining on the opening day: not used (team decision in Entry 033).
+  - Catching the JSON error after the network error: not used. In `requests` 2.27 and later, `JSONDecodeError` is also a `RequestException`, so it is caught first; otherwise a non-JSON answer would be reported as "could not reach BrasilAPI".
+  - Using the column name `deadline_on_holiday` for both the per-ticket True/False value and the per-queue count: changed to `deadlines_on_holiday` for the count, so the two cannot be confused in the workbook.
+
+**Checks run on the adopted changes and observed results** (the success paths used a test fixture: 13 national holidays of 2026 written by hand in the BrasilAPI format from the official calendar, served by a replaced `requests.get` in the AI's test harness; neither the fixture nor the harness is in the repository):
+
+| Check | Expected | Observed |
+|---|---|---|
+| `--source live` with the real (blocked) network | FAILED, clear reason, nothing published | FAILED: "could not reach BrasilAPI (ProxyError): https://brasilapi.com.br/api/feriados/v1/2026"; exit 1 |
+| `--source auto` and `--source cache`, no saved copy | FAILED | FAILED: "no saved holiday data for 2026 in data/external/ (run once with --source live while online)" |
+| `--source live`, valid response | SUCCESS, copy saved | SUCCESS, mode `live`; `holidays_BR_2026.json` and `_meta.json` created; metadata has provider, endpoint, URL, parameters, timeout, HTTP 200, acquisition date with time zone, SHA-256, 13 records, units and use conditions |
+| `--source cache` | SUCCESS | SUCCESS, mode `cache` |
+| `--source auto`, real network blocked, copy present | SUCCESS with fallback | SUCCESS, mode `cache (fallback: live failed - could not reach BrasilAPI (ProxyError) ...)` in the log, history, manifest and report |
+| Timeout, HTTP 500, HTML body, error dictionary, missing key, `01/01/2026`, 2025 date, empty list, repeated date (all simulated, `--source live`) | each FAILED with its own message | each FAILED with the expected message (listed in PIPELINE_DESIGN.md §7.6) |
+| Repeated date, `--source auto` | fallback; the saved copy is not replaced | SUCCESS with fallback; the saved file is still identical to the fixture |
+| Join reconciliation | 50 = 50 rows, 1776 = 1776 hours, per queue and per file equal | all 10 checks PASS; 11 on a holiday + 35 ordinary day + 4 no deadline = 50 |
+| Holiday result | the 11 tickets designed to hit 12/10, 02/11, 15/11 and 20/11 | 11 tickets: L1 Helpdesk 5, L2 Field Team 3, Admin 2, Triage 1 |
+| Workbook | 5 sheets with formatting; all checks PASS | 5 sheets, bold headers, frozen row and filters on each; 36 checks, all PASS |
+| A V5 input error with a valid API | FAILED at stage 1, before any request | FAILED by V5; source mode stays `requested live` |
+| pandas 2.2.3 and 3.0.5 | same result | SUCCESS on both |
+
+- **Problem found and fixed during the check:** the error for a missing saved copy said "in external/" instead of "in data/external/".
+
+**Live run on the team's Windows computer (2026-11-27, recorded in Entry 036):**
+
+| Run | Command | Result |
+|---|---|---|
+| `20261127_231532` | `python run_pipeline.py --source live` | SUCCESS, mode `live`. GET https://brasilapi.com.br/api/feriados/v1/2026 → HTTP 200, **14** national holidays, acquired **2026-11-27T23:15:32-03:00**, SHA-256 `8dec9cb8c0e2a10b80dc1c798dc35c67537cc2d886f122d502d907211f8eba69`. All 4 holiday checks passed; 50 → 50 rows, 1776 → 1776 hours; 11 deadlines on a holiday (23.9% of the 46 with a deadline): L1 Helpdesk 5, L2 Field Team 3, Admin 2, Triage 1. Workbook: 36 checks, all PASS |
+| `20261127_231620` | `python run_pipeline.py --source cache` | SUCCESS, mode `cache`, same 14 holidays (acquired 2026-11-27T23:15:32-03:00) and the same results |
+| `20261127_231655` | `python run_pipeline.py --input-dir data/test_inputs/duplicate_id` | FAILED by V4 at stage 1, before any API request; only `run_log.txt` in `output/failed/`; `latest_run.txt` unchanged |
+
+Differences between the real response and the test fixture: the real response has **14** holidays instead of 13, because Carnaval appears on two dates (2026-02-16 and 2026-02-17; the dates are still unique), and each item has an extra `weekday` key, which `holidays_to_frame()` ignores as designed. Neither difference changed the result, because no ticket deadline falls on a Carnaval day.
+
+**Accepted:** All.
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** Re-checked on the team's Windows computer: live run `20261127_231532` reached BrasilAPI (HTTP 200, 14 holidays, acquired 2026-11-27T23:15:32-03:00) and saved the response; cache run `20261127_231620` used the saved copy offline. Both gave 50 = 50 rows, 1776 = 1776 hours and 11 deadlines on a holiday.
+**Remaining limitation:** only national holidays are covered (no state or municipal holidays). The live request was confirmed afterwards on the team's computer (table below).
+
+---
+
+## Entry 036 — 2026-11-27 — Recording the live evidence runs and final documentation sign-off
+
+**AI tool and version:** Claude (Anthropic), model `claude-opus-5-5`, via the Claude desktop app (Project "AI-Python"; connected local folder; Trello connector)
+**Prompt type:** Structured task prompt (Objective, Task, Output) with the team's observed results and review decisions; documentation and tracking only, no code changes.
+**Goal:** Put the real results of the team's Windows runs into the documentation, record the team's review of Entries 027–035, document the team's change to `.vscode/tasks.json`, and close the LO 2 Trello cards.
+
+**Team actions and decisions supplied in the prompt (not made by the AI):**
+- The team ran the three evidence runs on Windows: `20261127_231532` (`--source live`), `20261127_231620` (`--source cache`) and `20261127_231655` (`duplicate_id`, V4 failure).
+- The team changed every task in `.vscode/tasks.json` from `${command:python.interpreterPath}` to `python`, so the tasks run on their computers.
+- Team review of Entries 027–035: Accepted: All; Rejected: None.
+
+**Prompt used:**
+```
+I have executed all three evidence runs locally on Windows (`20261127_231532` for `--source live`,
+`20261127_231620` for `--source cache`, and `20261127_231655` for the `duplicate_id` V4 failure). I
+also fixed `.vscode/tasks.json` to use `"python"` directly so all tasks run cleanly.Real Observed
+Values:
+
+* API Acquisition Timestamp: `2026-11-27T23:15:32-03:00`
+* Holidays Returned by BrasilAPI (2026): `14` national holidays (`records: 14`, SHA-256
+  `8dec9cb8c0e2a10b80dc1c798dc35c67537cc2d886f122d502d907211f8eba69`)
+* Holiday Deadline Matches: `11` tickets (23.9% of the 46 tickets with deadlines) across the 4
+  holidays in the batch window (L1 Helpdesk: 5, L2 Field Team: 3, Admin: 2, Triage:
+  1).Objective: Finalize all project documentation directly in my local `support-triage` folder so
+  we are 100% ready to merge to `main` and submit.Task:
+
+1. Update Section 7.6 of `docs/PIPELINE_DESIGN.md` with the real observed values above (14
+   holidays, `2026-11-27T23:15:32-03:00` acquisition time, and the 3 local run IDs).
+2. Update Entry 035 in `docs/AI_INTERACTION_LOG.md` with those real live-run metrics, and replace
+   all `_pending team review_` lines across Entries 027 through 035 with our completed team review
+   approvals (`Accepted: All`, `Rejected: None`, and a concise verification justification
+   referencing our Windows test runs).
+3. Add Entry 036 to `docs/AI_INTERACTION_LOG.md` documenting this final documentation sign-off and
+   our `.vscode/tasks.json` adjustment (`${command:python.interpreterPath}` -> `python`).
+4. Move the remaining Trello cards (`4.2`, `4.3`, `5.1`, `5.2`, `5.3`, and `4.4/5.4`) to `Done`
+   with final completion comments.Output: Confirm when `docs/PIPELINE_DESIGN.md`,
+   `docs/AI_INTERACTION_LOG.md`, and Trello are fully updated.
+```
+
+**Relevant AI response (summary):**
+- **Evidence checked before writing it down:** the AI read the files of the three runs in the team's folder instead of only copying the values from the prompt.
+
+| File checked | Observed |
+|---|---|
+| `output/run_history.csv` | `20261127_231532` SUCCESS `live`; `20261127_231620` SUCCESS `cache`; `20261127_231655` FAILED `requested auto` with the V4 message. It also lists an earlier set from the same evening: `20261127_231158` SUCCESS `live`, `20261127_231200` SUCCESS `cache`, `20261127_231202` FAILED by V4 |
+| `output/latest_run.txt` | points to `20261127_231620` (the last success); the failed run did not change it |
+| `runs/20261127_231532/holidays_BR_2026_meta.json` | HTTP 200, 14 records, acquired 2026-11-27T23:15:32-03:00, `response_sha256` = `8dec9cb8…eba69` (the value given in the prompt) |
+| `runs/20261127_231532/holidays_BR_2026.json` | 14 items, each with `date`, `name`, `type` and an extra `weekday`; Carnaval on 2026-02-16 and 2026-02-17 |
+| `runs/20261127_231532/run_log.txt` | all stages logged; 4 holiday checks; 50 → 50 rows, 1776 → 1776 hours; 11 / 35 / 4 matches; 10 reconciliation and 14 verification checks passed |
+| `runs/20261127_231532/nexotech_triage_20261127_231532.xlsx` | 5 sheets; Checks sheet 36 rows, all PASS; Holidays (API) 14 rows; Holiday SLA risk L1 5, L2 3, Admin 2, Triage 1 |
+| `runs/20261127_231620/run_log.txt` | mode `cache`, the same 14 holidays and acquisition time |
+| `failed/20261127_231655/run_log.txt` | FAILED by V4 at stage 1; "Nothing was published" |
+| `.vscode/tasks.json` | all five tasks call `python`, as the team reported |
+
+- **Files updated:**
+  - `docs/PIPELINE_DESIGN.md` v1.1: §7.6 now records the real runs and the two differences from the test fixture (14 holidays because of the two Carnaval days; the extra `weekday` key). §6, §7.4, §8.1, §8.5 and §9.1 were updated to match.
+  - `README.md` §6: the VS Code task note now says the tasks call `python`.
+  - This log: the team's review in Entries 027–031 and 033–035 (Entry 032 already had its decisions), and the live-run table in Entry 035.
+- **Trello:** cards 4.2, 4.3, 5.1, 5.2, 5.3 and 4.4/5.4 moved to Done with final comments.
+- **Points raised by the AI that are still open for the team:**
+  - The comment at the top of `.vscode/tasks.json` (lines 4–5) still describes `${command:python.interpreterPath}`. The AI cannot write to `.vscode/`, so the team should change the comment to match the new command.
+  - With `python` instead of the selected interpreter, the tasks use the first `python` on the PATH. The libraries from `requirements.txt` must be installed for that Python; the "NexoTech: install requirements" task does this.
+  - The Entry 026 fixes (rounding range 99.8%–100.2% in `PROBLEM_ANALYSIS.md` §2.4, the §9 wording in `TEST_CASES.md`) are still in the git stash from 2026-10-18; the local `PROBLEM_ANALYSIS.md` still says "99.9% or 100.1%". Apply them before merging to `main`.
+
+**Accepted:** All (team decision given in the prompt).
+**Rejected:** None.
+**Justification (team review, 2026-11-27):** every value written into the documentation was compared with the run files in the team's folder (table above) and matched the values reported by the team.
+**Remaining limitation:** the open points listed above (tasks.json comment, Entry 026 stash) must be closed by the team before the merge.
 
 ---

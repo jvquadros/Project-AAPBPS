@@ -1,0 +1,26 @@
+ticket_id,opened_at,description,category,priority,channel
+1101,2026-10-01 08:45,Cannot log in to the VPN,Access,High,Phone
+1102,2026-10-01 10:20,Spreadsheet app crashes on startup,Software,Medium,Email
+1103,2026-10-02 14:05,Office network is down on the 3rd floor,Infrastructure,High,Phone
+1104,2026-10-05 09:30,Laptop screen is flickering,Hardware,Low,Portal
+1105,2026-10-05 16:10,Invoice shows the wrong amount,Finance,Medium,Email
+1106,2026-10-06 11:00,Question about support hours,General,Low,Portal
+1107,2026-10-07 13:25,Password reset link expired,access,medium,Portal
+1108,2026-10-08 08:15,Keyboard is not responding,HARDWARE,HIGH,Phone
+1109,2026-10-09 10:00,Refund request for a duplicate charge,  Finance ,Low,Email
+1110,2026-10-09 15:40,Email client license expired,Software,Low,Portal
+1111,2026-10-11 09:00,Shared drive permissions missing,Access,Medium,Email
+1112,2026-10-12 08:00,Payment terminal offline at the front desk,Infrastructure,High,Phone
+1113,2026-10-13 10:30,Paper jams on every print,Printer,Medium,Portal
+1114,2026-10-14 17:50,Server room temperature alarm,Infrastructure,Urgent,Phone
+1115,2026-10-15 09:10,New employee needs an account,Access,,Email
+1116,2026-10-16 11:45,Something is not working,,,Portal
+1117,2026-10-19 14:20,Docking station does not charge the laptop,Hardware,Medium,Portal
+1118,2026-10-20 09:05,Antivirus update fails,software,Low,Email
+1119,2026-10-21 16:30,Budget report export is blank,Finance,High,Email
+1120,2026-10-22 10:15,Wi-Fi drops in the meeting room,Infrastructure,Medium,Phone
+1121,2026-10-23 13:00,Request for a second monitor,Hardware,Low,Portal
+1122,2026-10-26 08:40,Two-factor codes not arriving,Access,High,Phone
+1123,2026-10-27 15:55,Projector cable missing,Facilities,Low,Portal
+1124,2026-10-29 11:20,CRM crashes when saving a contact,Software,High,Email
+1125,2026-10-30 14:00,Supplier payment marked as pending,Finance,Low,Email

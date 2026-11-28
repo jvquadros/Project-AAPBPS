@@ -1,0 +1,52 @@
+{
+  "run_id": "20261127_231620",
+  "started_at": "2026-11-27 23:16:20",
+  "input_dir": "data\\input",
+  "source_mode": "cache",
+  "source_files": [
+    {
+      "source_file": "tickets_2026_10.csv",
+      "rows": 25,
+      "sha256": "5ceec663f82bc76440e33451e1d3410186186066ccebc1bbb4c683db73f4bdad"
+    },
+    {
+      "source_file": "tickets_2026_11.csv",
+      "rows": 25,
+      "sha256": "6da7a24e80614f0a79819ed880e29c82d71379e151a89bbf26ecffe109e7bf59"
+    }
+  ],
+  "external_sources": [
+    {
+      "provider": "BrasilAPI (https://brasilapi.com.br) - open-source project, MIT license",
+      "endpoint": "https://brasilapi.com.br/api/feriados/v1/{year}",
+      "url": "https://brasilapi.com.br/api/feriados/v1/2026",
+      "method": "GET",
+      "parameters": {
+        "year": 2026
+      },
+      "timeout_seconds": 10,
+      "http_status": 200,
+      "acquired_at": "2026-11-27T23:15:32-03:00",
+      "response_sha256": "8dec9cb8c0e2a10b80dc1c798dc35c67537cc2d886f122d502d907211f8eba69",
+      "records": 14,
+      "json_structure": "list of dictionaries with keys date, name, type",
+      "units": "holiday_date: one calendar day, ISO 8601 text YYYY-MM-DD, no time and no time zone (a holiday covers the whole local day); holiday_name and holiday_type: text in Portuguese as published by the provider. Scope: Brazilian NATIONAL holidays only (no state or municipal holidays).",
+      "use_conditions": "Free public API, no key or registration. Open-source project under the MIT license (https://github.com/BrasilAPI/BrasilAPI). No published rate limit or availability guarantee: the pipeline makes one request per year per run and keeps a saved copy so it can run offline."
+    }
+  ],
+  "outputs": [
+    "holiday_risk_by_queue.csv",
+    "holidays_BR_2026.json",
+    "holidays_BR_2026_meta.json",
+    "integrated_tickets.csv",
+    "nexotech_triage_20261127_231620.xlsx",
+    "processed_tickets.csv",
+    "queue_summary.csv",
+    "report.txt",
+    "run_log.txt",
+    "manifest.json"
+  ],
+  "tickets": 50,
+  "total_deadline_hours": 1776,
+  "deadlines_on_holiday": 11
+}

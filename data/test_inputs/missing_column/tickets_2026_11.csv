@@ -1,0 +1,6 @@
+ticket_id,opened_at,description,category,channel
+1126,2026-11-01 09:30,Cannot open the payroll system,Access,Email
+1127,2026-11-03 10:10,Printer driver install fails,Software,Portal
+1128,2026-11-03 15:45,Router restarts every hour,Infrastructure,Phone
+1129,2026-11-04 08:20,Mouse is double-clicking,Hardware,Portal
+1130,2026-11-05 11:35,Tax invoice needs correction,Finance,Email

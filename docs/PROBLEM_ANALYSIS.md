@@ -96,7 +96,7 @@ The description, category and priority of a manual ticket are typed with `input(
 | Calculation | Formula | Rule at the boundary |
 |---|---|---|
 | Share of a queue | `share = count ÷ total_tickets × 100` | When `total_tickets` is 0 the share is `0.0`, so there is never a division by zero; the summary then shows "No tickets were processed." |
-| Display of the share | One decimal place (`:.1f`) | Python rounds an exact half to the even digit: 5 of 16 = 31.25 is shown as **31.2**, 3 of 16 = 18.75 as **18.8**. Each share is rounded on its own, so the four displayed shares can add up to 99.9% or 100.1% (for example 25.0 + 18.8 + 12.5 + 43.8 = 100.1 with 16 tickets) |
+| Display of the share | One decimal place (`:.1f`) | Python rounds an exact half to the even digit: 5 of 16 = 31.25 is shown as **31.2**, 3 of 16 = 18.75 as **18.8**. Each share is rounded on its own, so the four displayed shares can add up to 99.8% to 100.2% (for example 25.0 + 18.8 + 12.5 + 43.8 = 100.1 with 16 tickets) |
 | Total processed | `total_tickets = total_tickets + 1` for each ticket | Equals the number of tickets in the list |
 | ID of a typed ticket | `ticket_id = highest ticket ID in the list + 1` | `1` when the list is empty; tickets without an ID are skipped |
 

@@ -1,0 +1,32 @@
+2026-11-27 23:11:58 | INFO    | RUN 20261127_231158 started (holiday source requested live)
+2026-11-27 23:11:58 | INFO    | STAGE 1 - acquire and validate local exports: Y:\Pra zipar\faculdade\Engenharia da computação\3° Período\AI-Python\Trabalho\support-triage\data\input
+2026-11-27 23:11:58 | INFO    |   source file tickets_2026_10.csv: 25 rows
+2026-11-27 23:11:58 | INFO    |   source file tickets_2026_11.csv: 25 rows
+2026-11-27 23:11:58 | INFO    |   V1 passed: 2 input files found
+2026-11-27 23:11:58 | INFO    |   V2 passed: tickets_2026_10.csv: columns match
+2026-11-27 23:11:58 | INFO    |   V3 passed: tickets_2026_10.csv: 25 rows
+2026-11-27 23:11:58 | INFO    |   V2 passed: tickets_2026_11.csv: columns match
+2026-11-27 23:11:58 | INFO    |   V3 passed: tickets_2026_11.csv: 25 rows
+2026-11-27 23:11:58 | INFO    |   V4 passed: 50 unique ticket IDs
+2026-11-27 23:11:58 | INFO    |   V5 passed: all dates valid, 2026-10-01 to 2026-11-27
+2026-11-27 23:11:58 | INFO    | STAGE 2 - clean, route and summarize
+2026-11-27 23:11:58 | INFO    |   50 tickets, 8 need review, 1776 deadline hours
+2026-11-27 23:11:58 | INFO    | STAGE 3 - acquire holidays (source live) for [2026]
+2026-11-27 23:11:58 | INFO    |   2026: 14 holidays, mode live, acquired 2026-11-27T23:11:58-03:00
+2026-11-27 23:11:58 | INFO    |   holiday check 2026: structure: list of dictionaries with date, name, type
+2026-11-27 23:11:58 | INFO    |   holiday check 2026: date type: all dates valid (datetime64)
+2026-11-27 23:11:58 | INFO    |   holiday check 2026: coverage: 14 holidays, all inside 2026, 2026-01-01 to 2026-12-25
+2026-11-27 23:11:58 | INFO    |   holiday check 2026: uniqueness: one row per date
+2026-11-27 23:11:58 | INFO    |   holiday source mode: live
+2026-11-27 23:11:58 | INFO    | STAGE 4 - integrate tickets with holidays
+2026-11-27 23:11:58 | INFO    |   Key uniqueness: ticket_id unique (50 tickets); holiday_date unique (14 holidays)
+2026-11-27 23:11:58 | INFO    |   rows 50 -> 50; deadline hours 1776 -> 1776
+2026-11-27 23:11:58 | INFO    |   matches: 11 on a holiday, 35 on an ordinary day, 4 without a deadline
+2026-11-27 23:11:58 | INFO    |   10 reconciliation checks passed
+2026-11-27 23:11:58 | INFO    | STAGE 5 - store outputs
+2026-11-27 23:11:58 | INFO    |   saved processed_tickets.csv (50 rows), queue_summary.csv, integrated_tickets.csv (50 rows), holiday_risk_by_queue.csv
+2026-11-27 23:11:58 | INFO    |   copied the holiday response and its metadata into the run folder
+2026-11-27 23:11:58 | INFO    |   saved nexotech_triage_20261127_231158.xlsx; 14 verification checks passed
+2026-11-27 23:11:58 | INFO    |   saved report.txt
+2026-11-27 23:11:58 | INFO    |   saved manifest.json
+2026-11-27 23:11:58 | INFO    | RUN 20261127_231158 SUCCESS (source mode: live) - publishing to output/runs/20261127_231158

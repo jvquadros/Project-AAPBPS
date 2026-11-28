@@ -1,0 +1,10 @@
+Latest successful run of the NexoTech ticket triage pipeline
+run_id:       20261127_231620
+status:       SUCCESS
+started_at:   2026-11-27 23:16:20
+finished_at:  2026-11-27 23:16:21
+source_mode:  cache
+source_files: tickets_2026_10.csv; tickets_2026_11.csv
+tickets:      50
+folder:       output\runs\20261127_231620
+Every run, including failed ones, is listed in run_history.csv.

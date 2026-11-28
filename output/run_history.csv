@@ -1,0 +1,7 @@
+run_id,started_at,finished_at,status,source_mode,input_dir,source_files,tickets,output_folder,error
+20261127_231158,2026-11-27 23:11:58,2026-11-27 23:11:58,SUCCESS,live,data\input,tickets_2026_10.csv; tickets_2026_11.csv,50,output\runs\20261127_231158,
+20261127_231200,2026-11-27 23:12:00,2026-11-27 23:12:00,SUCCESS,cache,data\input,tickets_2026_10.csv; tickets_2026_11.csv,50,output\runs\20261127_231200,
+20261127_231202,2026-11-27 23:12:02,2026-11-27 23:12:02,FAILED,requested auto,data\test_inputs\duplicate_id,,0,output\failed\20261127_231202,ValueError: Batch rejected by rule V4: duplicate ticket_id across the batch: 1103 in tickets_2026_10.csv line 4; 1103 in tickets_2026_11.csv line 2.
+20261127_231532,2026-11-27 23:15:32,2026-11-27 23:15:32,SUCCESS,live,data\input,tickets_2026_10.csv; tickets_2026_11.csv,50,output\runs\20261127_231532,
+20261127_231620,2026-11-27 23:16:20,2026-11-27 23:16:21,SUCCESS,cache,data\input,tickets_2026_10.csv; tickets_2026_11.csv,50,output\runs\20261127_231620,
+20261127_231655,2026-11-27 23:16:55,2026-11-27 23:16:55,FAILED,requested auto,data\test_inputs\duplicate_id,,0,output\failed\20261127_231655,ValueError: Batch rejected by rule V4: duplicate ticket_id across the batch: 1103 in tickets_2026_10.csv line 4; 1103 in tickets_2026_11.csv line 2.

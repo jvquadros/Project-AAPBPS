@@ -1,0 +1,5 @@
+queue,tickets,with_deadline,deadlines_on_holiday,high_priority_on_holiday,deadline_hours_on_holiday,on_holiday_pct
+L1 Helpdesk,17,17,5,1,148,29.4
+L2 Field Team,14,14,3,2,80,21.4
+Admin,8,8,2,0,144,25.0
+Triage,11,7,1,0,72,14.3

@@ -1,0 +1,94 @@
+NEXOTECH SOLUTIONS - MONTHLY TICKET TRIAGE REPORT
+
+========================================================================
+1. RUN
+========================================================================
+Run ID:        20261127_231532
+Started at:    2026-11-27 23:15:32
+Input folder:  data\input
+Source mode:   local exports + holidays from live
+Source files:
+  - tickets_2026_10.csv: 25 tickets
+  - tickets_2026_11.csv: 25 tickets
+
+========================================================================
+2. SCOPE
+========================================================================
+Tickets opened from 2026-10-01 08:45 to 2026-11-27 09:20.
+All 50 tickets passed validation rules V1 to V5; none were removed.
+The same validated data produced processed_tickets.csv, queue_summary.csv, integrated_tickets.csv and the workbook.
+
+========================================================================
+3. EVIDENCE (calculated from the validated data)
+========================================================================
+Total tickets:                    50
+Routed automatically:             42
+Needs review:                     8 (16.0%)
+  - unknown priority (BR4):       4
+  - unknown category (BR3):       4
+High-priority tickets:            12
+Average deadline (with deadline): 38.6 hours over 46 tickets
+Busiest queue:                    L1 Helpdesk (17 tickets, 34.0%)
+
+Queue           Tickets    Share  Review  Avg deadline
+L1 Helpdesk          17    34.0%       0        29.4 h
+L2 Field Team        14    28.0%       0        37.4 h
+Triage               11    22.0%       8        65.1 h
+Admin                 8    16.0%       0        37.0 h
+
+========================================================================
+4. EXTERNAL DATA: BRAZILIAN NATIONAL HOLIDAYS (calculated)
+========================================================================
+Question: which queues have SLA deadlines that fall on a national holiday?
+The ticket exports have no calendar, so the holidays come from an API.
+Provider:      BrasilAPI (https://brasilapi.com.br) - open-source project, MIT license
+Request:       GET https://brasilapi.com.br/api/feriados/v1/2026 (year=2026, timeout 10 s)
+Acquired at:   2026-11-27T23:15:32-03:00 (14 holidays received)
+Source mode:   live
+Join:          ticket deadline day (opened_at + deadline hours) = holiday date,
+               left join, many tickets to one holiday; all 50 tickets kept.
+
+National holidays inside the batch period:
+  - 2026-10-12 Nossa Senhora Aparecida
+  - 2026-11-02 Finados
+  - 2026-11-15 Proclamação da República
+  - 2026-11-20 Dia da consciência negra
+
+Deadline on a national holiday:   11 (23.9% of tickets with a deadline)
+Deadline on an ordinary day:      35
+No deadline (BR4, cannot match):  4
+
+Queue            With deadline  On holiday    Share  High
+L1 Helpdesk                 17           5    29.4%     1
+L2 Field Team               14           3    21.4%     2
+Admin                        8           2    25.0%     0
+Triage                       7           1    14.3%     0
+
+Tickets whose deadline falls on a holiday:
+  - 1111 L1 Helpdesk    medium due 2026-10-12 09:00 (Nossa Senhora Aparecida)
+  - 1109 Admin          low    due 2026-10-12 10:00 (Nossa Senhora Aparecida)
+  - 1112 L2 Field Team  high   due 2026-10-12 12:00 (Nossa Senhora Aparecida)
+  - 1110 L1 Helpdesk    low    due 2026-10-12 15:40 (Nossa Senhora Aparecida)
+  - 1126 L1 Helpdesk    medium due 2026-11-02 09:30 (Finados)
+  - 1125 Admin          low    due 2026-11-02 14:00 (Finados)
+  - 1138 L1 Helpdesk    high   due 2026-11-15 13:00 (Proclamação da República)
+  - 1135 Triage         low    due 2026-11-15 16:05 (Proclamação da República)
+  - 1140 L2 Field Team  low    due 2026-11-20 11:00 (Dia da consciência negra)
+  - 1142 L1 Helpdesk    medium due 2026-11-20 15:00 (Dia da consciência negra)
+  - 1143 L2 Field Team  high   due 2026-11-20 17:30 (Dia da consciência negra)
+
+========================================================================
+5. INTERPRETATION (team reading of the evidence)
+========================================================================
+Finding 1 - local data:
+Triage is not only the queue for General requests: 8 of its 11 tickets (72.7%) are there because a rule could not decide. 4 have no valid priority (BR4), so they have no deadline at all, and 4 have a category outside the list (BR3). The unknown-priority tickets are the more urgent problem: until a person sets a priority, nobody is measured against a deadline for them. Adding a fixed priority list to the export form would remove most of this manual work.
+
+Finding 2 - with the external holidays:
+11 of the 46 tickets that have a deadline (23.9%) expire on a national holiday, when the help desk works with fewer people. L1 Helpdesk has the most (5, of which 1 high priority). These tickets should be scheduled or reassigned before the holiday instead of waiting for it; a working-day deadline rule would be a better long-term fix than calendar hours.
+
+Limitation 1 - local data:
+The tickets are synthetic and cover only two months (50 tickets), so the shares show how the rules behave, not real demand. Deadlines are counted in calendar hours from opened_at: weekends and working hours are not considered. The average deadline leaves out the tickets without a deadline.
+
+Limitation 2 - external data:
+Only national holidays are included: state and municipal holidays (for example in Curitiba) are not in this BrasilAPI endpoint, so the real risk may be higher. A ticket counts only when its deadline DAY is a holiday; a 72-hour deadline that spans a holiday but ends on an ordinary day is not flagged. The holiday list is only as current as its acquisition date (see the source mode above).
+

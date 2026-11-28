@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NexoTech pipeline: runs still in progress are never committed
+output/_staging/

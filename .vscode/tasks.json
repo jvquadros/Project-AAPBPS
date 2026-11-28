@@ -1,0 +1,49 @@
+{
+    // NexoTech Solutions - LO 2 pipeline tasks.
+    // Run with Terminal > Run Task... (or Ctrl+Shift+B for the default task).
+    // Each task runs "python" from the PATH; run the install task once first.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "NexoTech: install requirements",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "pip", "install", "-r", "requirements.txt"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "NexoTech: run pipeline (auto: live API, else saved copy)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_pipeline.py", "--source", "auto"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "NexoTech: run pipeline (live API only)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_pipeline.py", "--source", "live"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "NexoTech: run pipeline (saved holiday copy, offline)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_pipeline.py", "--source", "cache"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "NexoTech: robustness demo (duplicate ticket ID, must FAIL)",
+            "type": "shell",
+            "command": "python",
+            "args": ["run_pipeline.py", "--input-dir", "data/test_inputs/duplicate_id"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        }
+    ]
+}
