@@ -1524,3 +1524,74 @@ Values:
 **Remaining limitation:** the open points listed above (tasks.json comment, Entry 026 stash) must be closed by the team before the merge.
 
 ---
+
+## Entry 037 — 2026-11-27 — Final pre-submission audit of `main` against the LO 2 rubric
+
+**AI tool and version:** Claude (Anthropic), model `claude-opus-5-5`, via the Claude desktop app (Project "AI-Python"; fresh `git clone` of the public repository; connected local folder; Trello connector, read-only)
+**Prompt type:** Role prompting (the AI acts as a strict grader) with a structured task (Objective, Task, Output); zero-shot evaluation against an attached rubric (`Summative Assessment - LO 2.pdf`, Entry 032).
+**Goal:** Check the merged `main` branch against every "Excellent" descriptor of criteria 4.1–4.4 and 5.1–5.4 before the URL is submitted on Canvas.
+
+**Prompt used:**
+```
+I have merged `lo2-pipeline` into `main` and pushed everything (including `output/`,
+`data/external/`, `.vscode/tasks.json`, updated docs, and the Trello board link in `README.md`) to
+our public GitHub repository:
+`[https://github.com/jvquadros/Project-AAPBPS](https://github.com/jvquadros/Project-AAPBPS)`.Objective:
+Act as a strict university grader for PSI163 ("AI-Assisted Python for Business Problem Solving")
+and perform a final pre-submission audit of our GitHub `main` branch against every single
+"Excellent" criterion in the `Summative Assessment - LO 2.pdf` rubric (4.1–4.4 and 5.1–5.4).Task:
+
+1. Inspect the repository structure, code files, `README.md`, `docs/PIPELINE_DESIGN.md`,
+   `docs/AI_INTERACTION_LOG.md`, `data/external/`, and `output/` artifacts directly from `main`
+   (and verify the Trello link is present and clear).
+2. Score each of the 8 rubric criteria (4.1, 4.2, 4.3, 4.4, 5.1, 5.2, 5.3, 5.4) with an estimated
+   point value out of 5.0 and cite the exact file/section providing evidence for each.
+3. Flag any missing detail, broken link, formatting issue, or risk that could cost even 0.1 points
+   before I submit the URL on Canvas.
+4. Record this final audit as Entry 037 in `docs/AI_INTERACTION_LOG.md` (and push if any quick fix
+   is needed).Output: A concise rubric scorecard (criterion by criterion) and a clear GO / NO-GO
+verdict for Canvas submission.
+```
+
+**Checks run on `main` (commit `91c1f39`) and observed results:**
+
+| Check | Observed |
+|---|---|
+| Code on `main` = the versions tested in Entries 033–035 | all 8 `.py` modules and `requirements.txt` byte-identical |
+| `docs/PIPELINE_DESIGN.md` = v1.1 from Entry 036 | identical |
+| `docs/AI_INTERACTION_LOG.md` | identical to Entry 036's version apart from line endings; Entries 032–036 present; 6 entries name `claude-opus-5-5`; no open "_pending team review_" field (the 3 remaining matches are quotations) |
+| Reproducibility: `python run_pipeline.py --source cache` on a fresh clone | SUCCESS; `processed_tickets.csv`, `queue_summary.csv`, `integrated_tickets.csv` and `holiday_risk_by_queue.csv` identical, row by row, to the committed live run `20261127_231532` (excluding the `holiday_source` text); report evidence identical except "Source mode: cache" instead of "live" |
+| Evidence in `output/` | 4 successful runs (2 live, 2 cache) and 2 failed V4 runs; `latest_run.txt` → `20261127_231620`; `run_history.csv` with all 6 runs and their source modes |
+| `data/external/` | `holidays_BR_2026.json` (14 holidays) and `holidays_BR_2026_meta.json` (acquired 2026-11-27T23:15:32-03:00, HTTP 200) |
+| Relative links and `#` anchors in `README.md` and `PIPELINE_DESIGN.md` | none broken |
+| Entry 036 open points | closed on `main`: the `tasks.json` header comment now says "Each task runs "python" from the PATH"; `PROBLEM_ANALYSIS.md` §2.4 now says "99.8% to 100.2%" |
+| Trello link in `README.md` | present (line 3), but it is a board **invitation** link with an access token |
+
+**Scorecard (estimate):**
+
+| Criterion | Estimate | Main evidence |
+|---|---|---|
+| 4.1 Files and batch processing | 0.7 / 0.7 | `PIPELINE_DESIGN.md` §1–3; `batch_io.py`; `analysis.py`; `data/input/`; `processed_tickets.csv` with `source_file`, `source_line` |
+| 4.2 Spreadsheet automation | 0.7 / 0.7 | `excel_report.py`; `PIPELINE_DESIGN.md` §6; workbook in each run (5 sheets, Checks 36/36 PASS) |
+| 4.3 Reports and robustness | 0.6 / 0.6 | `text_report.py`; `batch_validation.py` V1–V5; `PIPELINE_DESIGN.md` §4–5; `report.txt`, `run_log.txt`, `latest_run.txt`, `run_history.csv`, `output/failed/` |
+| 4.4 AI interaction (ST4) | 0.5 / 0.5 | Entries 032–034 (+ 036) |
+| 5.1 API integration | 0.7 / 0.7 | `holidays_api.py`; `PIPELINE_DESIGN.md` §7; `data/external/` |
+| 5.2 Acquisition and integration | 0.7 / 0.7 | `integration.py`; `PIPELINE_DESIGN.md` §8; `integrated_tickets.csv`; Checks sheet |
+| 5.3 Simple workflow design | 0.6 / 0.6 | `run_pipeline.py`; `.vscode/tasks.json`; README §6; `PIPELINE_DESIGN.md` §9 |
+| 5.4 AI interaction (ST5) | 0.5 / 0.5 | Entry 035 (+ 032, 036) |
+| **Total** | **5.0 / 5.0** | |
+
+**Risks noted (none blocks submission):**
+- The Trello invitation link in a public repository lets anyone who reads it join the board and edit it. Replacing it with the board's address (`https://trello.com/b/mFOMYG73/projeto-aapbps`) and giving the professor access some other way removes this. This is a team decision; the link is not graded by the LO 2 rubric.
+- The stage-1 line of the committed run logs shows the full local Windows path of the team's folder. This is cosmetic, not graded, and changing it would change the evidence runs.
+- `PROBLEM_ANALYSIS.md` still shows version 1.6 although the rounding fix is in. This is an RA1 document and is not graded in LO 2.
+- The Accepted/Rejected lines of Entries 033–035 are short ("All" / "None"). The reasons for each suggestion the team did not adopt are given in each entry's "Suggestions considered", so the descriptor "explains each acceptance or rejection" is covered there.
+
+**Verdict:** GO for submission.
+
+**Accepted:** The GO verdict and final rubric scorecard.
+**Rejected:** None (Trello link decision recorded).
+**Justification:** Confirmed all 8 criteria and evidence runs on main before Canvas submission.
+**Remaining limitation:** the scores are an estimate made by the AI that wrote much of the work being graded; the professor's reading may differ.
+
+---
