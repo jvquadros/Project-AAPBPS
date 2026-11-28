@@ -1,5 +1,7 @@
 # NexoTech Solutions: Ticket Routing System
 
+Trello link: [https://trello.com/invite/b/6a8984aac0edace844619b4d/ATTIdbd2fcda3c1284c83b98e5184af3f04d4D7397F9/projeto-aapbps](https://trello.com/b/mFOMYG73/projeto-aapbps)
+
 A beginner-level Python program that sends each IT support ticket to the right team and sets its resolution deadline.
 
 | | |
